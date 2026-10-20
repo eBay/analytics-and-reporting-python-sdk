@@ -15,8 +15,6 @@
 
 from __future__ import annotations
 
-import os
-
 import httpx
 from kiota_abstractions.authentication.base_bearer_token_authentication_provider import (
     BaseBearerTokenAuthenticationProvider,
@@ -37,11 +35,10 @@ class AnalyticsAndReportingClient:
             config = AnalyticsAndReportingConfiguration()
         self.configuration = config
 
-        verify_tls = os.getenv("EBAY_QA_TLS_VERIFY", "true").lower() != "false"
         self._rest_http_client: httpx.AsyncClient = httpx.AsyncClient(
             timeout=httpx.Timeout(10.0, connect=10.0, read=30.0, write=30.0),
             limits=httpx.Limits(max_connections=100, max_keepalive_connections=20),
-            verify=verify_tls,
+            verify=True,
         )
 
         auth = BaseBearerTokenAuthenticationProvider(KiotaAuthProvider(config))
