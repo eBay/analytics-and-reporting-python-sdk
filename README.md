@@ -9,10 +9,10 @@ Python client for the eBay Sell Analytics API.
 
 ## Installation
 
-From a checkout of this repository:
+Install from [PyPI](https://pypi.org/project/ebay-analytics-and-reporting-python-sdk/):
 
 ```bash
-python -m pip install .
+pip install ebay-analytics-and-reporting-python-sdk
 ```
 
 ## Usage
